@@ -1,0 +1,31 @@
+name: ΩMEGA Termux Dev Bootstrap
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-bootstrap:
+    name: Build Termux Dev aarch64 Bootstrap
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Build custom bootstrap
+        run: |
+          ./scripts/run-docker.sh ./scripts/build-bootstraps.sh \
+            --architectures aarch64 \
+            --no-build-unneeded-subpackages
+
+      - name: Upload bootstrap artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: omega-termux-dev-bootstrap-aarch64
+          path: bootstrap-aarch64.zip
+          if-no-files-found: error
+          retention-days: 14
