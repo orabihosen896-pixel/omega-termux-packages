@@ -16,7 +16,13 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
+      - name: Build matching Docker image
+        run: docker build -t omega/termux-dev-builder ./scripts
+
       - name: Build custom bootstrap
+        env:
+          TERMUX_BUILDER_IMAGE_NAME: omega/termux-dev-builder
+          CONTAINER_NAME: omega-termux-dev-builder
         run: |
           ./scripts/run-docker.sh ./scripts/build-bootstraps.sh \
             --architectures aarch64 \
